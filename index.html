@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Velours | Kitchen Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">MV</div>
+      <div>
+        <h1 id="restaurant-name">Maison Velours</h1>
+        <p id="restaurant-desc">Contemporary French bistro kitchen management system.</p>
+      </div>
+    </div>
+    <button id="load-data-btn" class="btn-primary">Load data</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="menu">Menu (20)</button>
+    <button class="tab-btn" data-tab="order">New Order</button>
+    <button class="tab-btn" data-tab="kitchen">Kitchen Screen</button>
+    <button class="tab-btn" data-tab="stock">Stock</button>
+    <button class="tab-btn" data-tab="report">Report</button>
+  </nav>
+
+  <div id="status-banner" class="banner hidden"></div>
+
+  <main class="container">
+    <section id="tab-menu" class="tab-panel active">
+      <h2>Menu & Recipes</h2>
+      <div id="menu-grid" class="grid"></div>
+    </section>
+
+    <section id="tab-order" class="tab-panel">
+      <h2>Enter New Order</h2>
+      <div id="order-items-list" class="order-builder"></div>
+      <div class="order-actions">
+        <button id="submit-order-btn" class="btn-primary">Send Order to Kitchen</button>
+      </div>
+    </section>
+
+    <section id="tab-kitchen" class="tab-panel">
+      <h2>Kitchen Orders</h2>
+      <div class="kitchen-columns">
+        <div class="column">
+          <h3>New</h3>
+          <div id="orders-new"></div>
+        </div>
+        <div class="column">
+          <h3>Preparing</h3>
+          <div id="orders-preparing"></div>
+        </div>
+        <div class="column">
+          <h3>Ready</h3>
+          <div id="orders-ready"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-stock" class="tab-panel">
+      <h2>Stock Tracking</h2>
+      <form id="delivery-form" class="card form-row">
+        <select id="delivery-ingredient" required></select>
+        <input id="delivery-qty" type="number" min="1" step="1" placeholder="Quantity to add" required />
+        <button type="submit" class="btn-primary">Add Delivery</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ingredient</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Min Level</th>
+              <th>Storage Area</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="stock-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-report" class="tab-panel">
+      <h2>Kitchen Report</h2>
+      <div class="report-cards">
+        <div class="card">
+          <h3>Completed Orders</h3>
+          <p id="report-completed" class="big-num">0</p>
+        </div>
+        <div class="card">
+          <h3>Low-Stock Ingredients</h3>
+          <ul id="report-low-stock"></ul>
+        </div>
+        <div class="card">
+          <h3>Most Prepared Dishes</h3>
+          <ul id="report-top-dishes"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
